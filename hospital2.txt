@@ -1,0 +1,51 @@
+CREATE TABLE Alunos(
+    IdAluno INT PRIMARY KEY IDENTITY(1,1),
+    Nome VARCHAR(255) NOT NULL,
+    DataNascimento DATE
+);
+CREATE TABLE Notas (
+    IdNota INT PRIMARY KEY IDENTITY(1,1),
+    IdAluno INT,
+    Disciplina VARCHAR(100),
+    Nota DECIMAL(4,2)
+);
+---1---mostrar todos os alunos e suas notas
+--SELECT A.Nome, N.Nota
+--FROM Alunos A
+--JOIN Notas N ON A.IdAluno = N.IdAluno
+--ORDER BY A.Nome
+
+--2-- mostrar a media das notas por disciplina
+--SELECT Disciplina, AVG(Nota) MediaNotas FROM Notas
+--GROUP BY Disciplina
+
+--3-- mostrar alunos com a media acima de 7 
+--SELECT Nome, (SELECT AVG(Nota)
+--FROM Notas n 
+--WHERE n.IdAluno = a.IdAluno) AS Media
+--FROM Alunos a
+--WHERE (SELECT AVG(Nota) FROM Notas n
+--WHERE n.IdAluno = a.IdAluno) > 7
+--ORDER BY Media DESC;
+
+--4--listar os alunos sem nenhuma nota cadastrada
+--SELECT Nome FROM Alunos a
+--WHERE NOT EXISTS ( SELECT 1 FROM Notas n
+--WHERE n.IdAluno = a.IdAluno
+--)
+--ORDER BY Nome;
+
+
+INSERT INTO Alunos ( Nome, DataNascimento) VALUES
+('Carla', '2007-05-12'),
+('Bruno Lima', '2006-11-23'),
+('Bryan', '2007-08-30'),
+('Tom Alves', '2006-02-14'),
+('Lei', '2007-09-05');
+
+INSERT INTO Notas(IdAluno, Disciplina, Nota) VALUES
+(1, 'MATEMATICA', 8),
+(2, 'BIOLOGIA', 9),
+(3, 'HISTORIA', 5),
+(4, 'GEOGRAFIA', 3),
+(5, 'ARTES', 7);

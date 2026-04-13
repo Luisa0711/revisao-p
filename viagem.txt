@@ -1,0 +1,63 @@
+CREATE TABLE Filmes(
+IdFilme INT IDENTITY (1,1) PRIMARY KEY,
+Titulo VARCHAR (255) NOT NULL,
+Genero VARCHAR (255) NOT NULL,
+Ano INT NOT NULL
+);
+
+CREATE TABLE Sessao(
+IdSessao  INT IDENTITY (1,1) PRIMARY KEY,
+IdFilme INT NULL,
+Data DATE NOT NULL,
+Hora TIME NOT NULL
+CONSTRAINT FK_Sessao_Filmes FOREIGN KEY (IdFilme) REFERENCES Filmes(IdFilme)
+);
+
+
+--1--SELECT * FROM Filmes
+--2 -- SELECT S.*
+--FROM Sessoes S
+--JOIN Filmes F ON S.IdFilme = F.IdFilme
+--WHERE F.Ano > 2020;
+
+--3 -- SELECT F.Titulo, COUNT(S.IdSessao) AS TotalSessoes
+--FROM Filmes F
+--LEFT JOIN Sessoes S ON F.IdFilme = S.IdFilme
+--GROUP BY F.Titulo;
+
+--4 -- SELECT F.Titulo, S.Data
+--FROM Sessoes S
+--JOIN Filmes F ON S.IdFilme = F.IdFilme;
+
+
+INSERT INTO Filmes(Titulo, Genero, Ano) VALUES
+('A ERA DO GELO', 'COMEDIA', 2014),
+('MARLEY E EU', 'DRAMA', 2017),
+('QUESTAO DE TEMPO', 'ROMACE', 2019),
+('O GRITO', 'TERROR', 2000),
+('A FRATURA', 'SUSPENSE',2020),
+('GAROTA EXEMPLAR', 'SUSPENSE', 2019),
+('THE DRAMA', 'DRAMA',2026),
+('SCREEN', 'TERROR', 2026);
+
+SELECT * FROM Sessao
+DROP TABLE Sessao
+
+INSERT INTO Sessao(IdFilme, Data, Hora) VALUES
+(1, '2014-04-10', '18:00'),
+(1, '2014-04-11', '20:00'),
+(2, '2017-04-12', '19:00'),
+(3, '2019-04-13', '17:30'),
+(4, '2000-04-14', '21:00'),
+(5, '2020-04-15', '16:00'),
+(5, '2020-04-16', '18:30'),
+(6, '2019-03-10','18:30'),
+(6, '2019-02-12','22:00'),
+(6, '2019-01-13','21:30'),
+(7, '2026-05-24','20:00'),
+(7, '2026-08-25','19:30'),
+(7, '2026-07-30','14:00'),
+(8, '2026-10-11','13:30'),
+(8, '2026-12-12','14:00');
+
+

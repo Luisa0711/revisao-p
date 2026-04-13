@@ -1,0 +1,57 @@
+CREATE TABLE Motoristas(
+    IdMotorista INT PRIMARY KEY IDENTITY(1,1),
+    Nome VARCHAR(255) NOT NULL,
+    CNH VARCHAR(50)
+);
+
+CREATE TABLE Viagens(
+    IdViagem INT PRIMARY KEY IDENTITY(1,1),
+    IdMotorista INT,
+    Origem VARCHAR(255),
+    Destino VARCHAR(255),
+    Data DATE,
+    DistanciaKm INT,
+    FOREIGN KEY (IdMotorista) REFERENCES Motoristas(IdMotorista)
+);
+
+--SELECT * FROM Motoristas
+
+--1-- mostrar todas as viagens feitas por um motorista específico
+--SELECT M.Nome, V.Origem, V.Destino, V.Data, V.DistanciaKm
+--FROM Motoristas M
+--JOIN Viagens V ON M.IdMotorista = V.IdMotorista
+--WHERE M.Nome = 'Carlos Silva';
+
+--2-- mostrar a distância total percorrida por cada motorista
+--SELECT M.Nome, SUM(V.DistanciaKm) AS DistanciaTotal
+--FROM Motoristas M
+--JOIN Viagens V ON M.IdMotorista = V.IdMotorista
+--GROUP BY M.Nome;
+
+--3-- mostrar as viagens mais longas que 500 km
+--SELECT Origem, Destino, DistanciaKm
+--FROM Viagens
+--WHERE DistanciaKm > 500;
+
+--4-- listar motoristas que não fizeram nenhuma viagem
+--SELECT Nome
+--FROM Motoristas M
+--WHERE NOT EXISTS (
+--    SELECT 1 FROM Viagens V
+--    WHERE V.IdMotorista = M.IdMotorista
+--)
+--ORDER BY Nome;
+INSERT INTO Motoristas (Nome, CNH) VALUES
+('Carlos Silva', '123456'),
+('Ana Souza', '654321'),
+('Bruno Lima', '987654'),
+('Juliana Rocha', '456789');
+
+
+--SELECT * FROM Viagens
+
+INSERT INTO Viagens (IdMotorista, Origem, Destino, Data, DistanciaKm) VALUES
+(1, 'Caxias do Sul', 'Porto Alegre', '2026-01-10', 130),
+(1, 'Caxias do Sul', 'Florianópolis', '2026-02-15', 480),
+(2, 'Porto Alegre', 'Curitiba', '2026-03-20', 710),
+(3, 'Caxias do Sul', 'Gramado', '2026-04-05', 70);

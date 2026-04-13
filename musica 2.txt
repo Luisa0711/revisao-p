@@ -1,0 +1,57 @@
+CREATE TABLE Albuns(
+    IdAlbum INT PRIMARY KEY IDENTITY(1,1),
+    Nome VARCHAR(255) NOT NULL,
+    Artista VARCHAR(255),
+    AnoLancamento INT
+);
+
+CREATE TABLE Musicas(
+    IdMusica INT PRIMARY KEY IDENTITY(1,1),
+    IdAlbum INT,
+    Titulo VARCHAR(255),
+    DuracaoSegundos INT,
+    FOREIGN KEY (IdAlbum) REFERENCES Albuns(IdAlbum)
+);
+
+--SELECT * FROM Musicas
+--SELECT * FROM Albuns
+
+--1-- mostrar todas as músicas de um álbum específico
+--SELECT M.Titulo, M.DuracaoSegundos
+--FROM Musicas M
+--JOIN Albuns A ON M.IdAlbum = A.IdAlbum
+--WHERE A.Nome = 'Divide';
+
+---2--- mostrar o total de músicas por artista
+--SELECT A.Artista, COUNT(M.IdMusica) AS TotalMusicas
+--FROM Albuns A
+--JOIN Musicas M ON A.IdAlbum = M.IdAlbum
+--GROUP BY A.Artista;
+
+---3--- mostrar o álbum com maior duração total
+--SELECT TOP 1 A.Nome, SUM(M.DuracaoSegundos) AS DuracaoTotal
+--FROM Albuns A
+--JOIN Musicas M ON A.IdAlbum = M.IdAlbum
+--GROUP BY A.Nome
+--ORDER BY DuracaoTotal DESC;
+
+---4--- mostrar músicas com mais de 5 minutos (300 segundos)
+--SELECT Titulo, DuracaoSegundos
+--FROM Musicas
+--WHERE DuracaoSegundos > 300;
+
+INSERT INTO Albuns (Nome, Artista, AnoLancamento) VALUES
+('Divide', 'Ed Sheeran', 2017),
+('25', 'Adele', 2015),
+('Justice', 'Justin Bieber', 2021),
+('Midnights', 'Taylor Swift', 2022),
+('Happier Than Ever', 'Billie Eilish', 2021);
+
+INSERT INTO Musicas (IdAlbum, Titulo, DuracaoSegundos) VALUES
+(1, 'Shape of You', 233),
+(1, 'Perfect', 263),
+(2, 'Hello', 295),
+(2, 'Send My Love', 223),
+(3, 'Peaches', 198),
+(4, 'Anti-Hero', 200),
+(5, 'Happier Than Ever', 298);
